@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Attendance Manager</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <h1>Welcome Back</h1>
+            <p>Login to your Attendance Manager account</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            
+            <p class="auth-link">
+                Don't have an account? <a href="/signup.html">Sign up</a>
+            </p>
+        </div>
+    </div>
+    
+    <script src="/assets/js/login.js"></script>
+    <script>
+    // Check if user is already logged in
+    fetch('/auth/check_session.php')
+        .then(res => res.json())
+        .then(data => {
+            if (data.logged_in) {
+                if (data.role === 'faculty') {
+                    window.location.href = '/dashboard/faculty_dashboard.php';
+                } else if (data.role === 'student') {
+                    window.location.href = '/dashboard/student_dashboard.php';
+                }
+            }
+        })
+        .catch(err => console.log('Session check failed:', err));
+    </script>
+</body>
+</html>
